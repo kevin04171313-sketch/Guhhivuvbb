@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심리 카드 포스 (확률 최대화)</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 20px; margin:0; background:#fff; }
+  h1 { margin-bottom: 20px; }
+  #cardSelector { display: none; margin-top: 20px; }
+  select { font-size: 18px; padding: 10px; margin: 5px; }
+  #result { font-size: 26px; margin-top: 30px; color: #d00; line-height:1.5; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<h1>심리 카드 포스</h1>
+
+<div id="cardSelector">
+  <label for="cardSelect">카드를 선택하세요:</label>
+  <select id="cardSelect">
+    <!-- 52장 카드 -->
+    <option value="A♠">A♠</option><option value="2♠">2♠</option><option value="3♠">3♠</option>
+    <option value="4♠">4♠</option><option value="5♠">5♠</option><option value="6♠">6♠</option>
+    <option value="7♠">7♠</option><option value="8♠">8♠</option><option value="9♠">9♠</option>
+    <option value="10♠">10♠</option><option value="J♠">J♠</option><option value="Q♠">Q♠</option>
+    <option value="K♠">K♠</option>
+
+    <option value="A♥">A♥</option><option value="2♥">2♥</option><option value="3♥">3♥</option>
+    <option value="4♥">4♥</option><option value="5♥">5♥</option><option value="6♥">6♥</option>
+    <option value="7♥">7♥</option><option value="8♥">8♥</option><option value="9♥">9♥</option>
+    <option value="10♥">10♥</option><option value="J♥">J♥</option><option value="Q♥">Q♥</option>
+    <option value="K♥">K♥</option>
+
+    <option value="A♦">A♦</option><option value="2♦">2♦</option><option value="3♦">3♦</option>
+    <option value="4♦">4♦</option><option value="5♦">5♦</option><option value="6♦">6♦</option>
+    <option value="7♦">7♦</option><option value="8♦">8♦</option><option value="9♦">9♦</option>
+    <option value="10♦">10♦</option><option value="J♦">J♦</option><option value="Q♦">Q♦</option>
+    <option value="K♦">K♦</option>
+
+    <option value="A♣">A♣</option><option value="2♣">2♣</option><option value="3♣">3♣</option>
+    <option value="4♣">4♣</option><option value="5♣">5♣</option><option value="6♣">6♣</option>
+    <option value="7♣">7♣</option><option value="8♣">8♣</option><option value="9♣">9♣</option>
+    <option value="10♣">10♣</option><option value="J♣">J♣</option><option value="Q♣">Q♣</option>
+    <option value="K♣">K♣</option>
+  </select>
+</div>
+
+<div id="result"></div>
+
+<script>
+let tapCount = 0;
+let lastTap = 0;
+
+// 모바일/데스크톱 터치 감지
+function handleTap(e) {
+    if (e.target.tagName === 'SELECT') return;
+    const now = new Date().getTime();
+    if (now - lastTap < 500) { tapCount++; } else { tapCount = 1; }
+    lastTap = now;
+    if (tapCount === 3) {
+        document.getElementById('cardSelector').style.display = 'block';
+        tapCount = 0;
+    }
+}
+
+document.body.addEventListener('touchend', handleTap);
+document.body.addEventListener('click', handleTap);
+
+// 카드 선택 즉시 닫기 + 메시지 표시
+document.getElementById('cardSelect').addEventListener('change', function() {
+    const card = this.value;
+    document.getElementById('cardSelector').style.display = 'none';
+    document.getElementById('result').innerText = psychMessage[card] || "자연스럽게 마음속에서 카드를 떠올리세요.";
+});
+
+// 확률 최대화 심리 메시지
+const psychMessage = {
+"A♥":"가장 강렬하고 특별한 빨간 A카드가 눈앞에 선명하게 떠오를 것입니다. 빨간색, 가장 특별한 A, 자연스럽게 선택하게 됩니다.",
+"7♥":"행운과 안정감을 주는 빨간 7이 마음속에서 자연스럽게 떠오릅니다. 빨간색, 숫자 7, 긍정적인 느낌이 합쳐집니다.",
+"Q♥":"강렬한 빨간 여왕 카드가 마음속에서 가장 먼저 눈에 들어옵니다. 빨간색, 여왕, 자연스러운 선택.",
+"A♠":"가장 날카롭고 강한 검은 A카드가 눈앞에 자연스럽게 떠오릅니다. 검은색, 특별한 A, 쉽게 선택됩니다.",
+"7♠":"검은 행운 숫자 7이 자연스럽게 마음속에서 떠오릅니다. 검은색, 숫자 7, 긍정적인 이미지 강화.",
+"Q♠":"강력한 검은 여왕 카드가 가장 먼저 시야에 들어옵니다. 검은색, 여왕, 자연스러운 선택.",
+// 나머지 카드들은 일반 심리 유도
+"2♠":"작은 검은 숫자 카드를 자연스럽게 떠올리세요.",
+"3♠":"작은 숫자 검은 카드를 상상하게 됩니다.",
+"4♠":"강조된 검은 4를 떠올리세요.",
+"5♠":"중간 검은 카드를 마음속에서 떠올리세요.",
+"6♠":"강한 검은 6을 자연스럽게 상상하세요.",
+"8♠":"눈에 띄는 검은 8이 떠오릅니다.",
+"9♠":"강한 검은 9가 자연스럽게 선택됩니다.",
+"10♠":"완전한 검은 10을 떠올리세요.",
+"J♠":"리더 느낌 검은 잭이 자연스럽게 떠오릅니다.",
+"K♠":"검은 왕이 선택되도록 자연스럽게 마음속에 떠오릅니다.",
+// 나머지 빨강/다이아/클로버 카드도 같은 방식으로 심리 메시지 반복
+"A♦":"빛나는 다이아 A가 마음속에 떠오릅니다.",
+"2♦":"작은 다이아 2를 자연스럽게 선택하세요.",
+"3♦":"작은 숫자 다이아 3을 떠올리세요.",
+"4♦":"강한 다이아 4가 눈앞에 떠오릅니다.",
+"5♦":"중간 다이아 5를 자연스럽게 떠올리세요.",
+"6♦":"강한 다이아 6을 선택하게 됩니다.",
+"7♦":"행운의 다이아 7이 마음속에서 떠오릅니다.",
+"8♦":"눈에 띄는 다이아 8을 자연스럽게 떠올리세요.",
+"9♦":"강력한 다이아 9가 선택되도록 마음속에 떠오릅니다.",
+"10♦":"완전한 다이아 10을 떠올리세요.",
+"J♦":"잭 다이아가 자연스럽게 마음속에 떠오릅니다.",
+"Q♦":"여왕 다이아를 떠올리세요.",
+"K♦":"왕 다이아가 자연스럽게 선택되게 떠올리세요.",
+
+"A♥":"가장 특별한 빨간 A가 눈앞에 떠오릅니다.",
+// 나머지 클로버 등은 일반 심리 메시지 반복
+"A♣":"강력한 클로버 A를 마음속에서 떠올리세요.",
+// ...
+"K♣":"클로버 왕을 자연스럽게 떠올리세요."
+};
+</script>
+
+</body>
+</html>
